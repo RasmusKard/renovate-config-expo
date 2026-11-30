@@ -21,7 +21,8 @@
         "{{args}}"
       ],
       "matchDatasources": [
-        "npm"
+        "npm",
+        "custom.expo-sdk-56-native-modules"
       ],
       "matchPackageNames": [
         "@expo/dom-webview",
@@ -147,6 +148,8 @@
       "registryUrls": [
         "https://api.expo.dev/v2/sdks/56.0.0/native-modules"
       ],
+      "rangeStrategy": "bump",
+      "minimumReleaseAge": null,
       "groupName": "Expo SDK 56"
     },
     {
@@ -154,7 +157,8 @@
         "{{args}}"
       ],
       "matchDatasources": [
-        "npm"
+        "npm",
+        "custom.expo-sdk-56-versions"
       ],
       "matchPackageNames": [
         "@babel/core",
@@ -180,6 +184,8 @@
       "registryUrls": [
         "https://api.expo.dev/v2/versions/latest"
       ],
+      "rangeStrategy": "bump",
+      "minimumReleaseAge": null,
       "groupName": "Expo SDK 56"
     }
   ],
