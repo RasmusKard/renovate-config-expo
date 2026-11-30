@@ -21,7 +21,8 @@
         "{{args}}"
       ],
       "matchDatasources": [
-        "npm"
+        "npm",
+        "custom.expo-sdk-53-native-modules"
       ],
       "matchPackageNames": [
         "@expo/fingerprint",
@@ -139,6 +140,8 @@
       "registryUrls": [
         "https://api.expo.dev/v2/sdks/53.0.0/native-modules"
       ],
+      "rangeStrategy": "bump",
+      "minimumReleaseAge": null,
       "groupName": "Expo SDK 53"
     },
     {
@@ -146,7 +149,8 @@
         "{{args}}"
       ],
       "matchDatasources": [
-        "npm"
+        "npm",
+        "custom.expo-sdk-53-versions"
       ],
       "matchPackageNames": [
         "@babel/core",
@@ -170,6 +174,8 @@
       "registryUrls": [
         "https://api.expo.dev/v2/versions/latest"
       ],
+      "rangeStrategy": "bump",
+      "minimumReleaseAge": null,
       "groupName": "Expo SDK 53"
     }
   ],

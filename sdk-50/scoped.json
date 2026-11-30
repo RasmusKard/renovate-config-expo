@@ -21,7 +21,8 @@
         "{{args}}"
       ],
       "matchDatasources": [
-        "npm"
+        "npm",
+        "custom.expo-sdk-50-native-modules"
       ],
       "matchPackageNames": [
         "@expo/metro-runtime",
@@ -128,6 +129,8 @@
       "registryUrls": [
         "https://api.expo.dev/v2/sdks/50.0.0/native-modules"
       ],
+      "rangeStrategy": "bump",
+      "minimumReleaseAge": null,
       "groupName": "Expo SDK 50"
     },
     {
@@ -135,7 +138,8 @@
         "{{args}}"
       ],
       "matchDatasources": [
-        "npm"
+        "npm",
+        "custom.expo-sdk-50-versions"
       ],
       "matchPackageNames": [
         "@babel/core",
@@ -162,6 +166,8 @@
       "registryUrls": [
         "https://api.expo.dev/v2/versions/latest"
       ],
+      "rangeStrategy": "bump",
+      "minimumReleaseAge": null,
       "groupName": "Expo SDK 50"
     }
   ],

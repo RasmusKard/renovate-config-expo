@@ -88,10 +88,12 @@ export function presetFiles(sdkMajor, { sdkVersion, versionsEndpointPackages, na
     [nativeModulesSource, nativeModulesEndpointPackages],
     [versionsSource, versionsEndpointPackages],
   ].map(([source, packageNames]) => ({
-    matchDatasources: ['npm'],
+    matchDatasources: ['npm', `custom.${source}`],
     matchPackageNames: packageNames,
     overrideDatasource: `custom.${source}`,
     registryUrls: [customDatasources[source].defaultRegistryUrlTemplate],
+    rangeStrategy: 'bump',
+    minimumReleaseAge: null,
     groupName: `Expo SDK ${sdkMajor}`,
   }));
   const renovatePreset = (description, packageRules) =>

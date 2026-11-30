@@ -14,6 +14,8 @@ Renovate presets that keep the packages Expo manages at the versions your Expo S
 
 - Set `sdk-58` to your Expo SDK, and change it when you upgrade Expo.
 - Renovate must be able to reach `https://api.expo.dev`.
+- Renovate raises a package's range to the version Expo expects, even when the current range already allows it.
+- The preset turns off `minimumReleaseAge` for these packages. Expo's API gives no release dates, and Expo adds a version to it only after the version is on npm.
 - Pin the release commit. Get its SHA with `git ls-remote https://github.com/RasmusKard/renovate-config-expo refs/tags/v1.0.0`.
 - Keep the `// v1.0.0` comment. Renovate uses it to update the SHA and the version in one PR.
 
