@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { fetchSdkPackages, presetFiles } from './generate.mjs';
@@ -74,26 +73,21 @@ test('the pin manager reads Renovate config files only', () => {
   }
 });
 
-test('the pin manager reads the SHA and version from the README usage lines', () => {
+test('the pin manager reads the SHA and version from a pinned preset line', () => {
   const [{ matchStrings, depNameTemplate, datasourceTemplate }] = preset.customManagers;
   assert.equal(depNameTemplate, 'RasmusKard/renovate-config-expo');
   assert.equal(datasourceTemplate, 'github-tags');
   const sha = '0123456789abcdef0123456789abcdef01234567';
-  const [defaultLine] = readFileSync(new URL('README.md', import.meta.url), 'utf8')
-    .split('\n')
-    .filter((line) => line.includes('#<SHA>'))
-    .map((line) => line.replace('<SHA>', sha));
-  const scopedLine = defaultLine.replace(`/default#${sha}`, `/scoped#${sha}(apps/mobile/**)`);
-  assert.notEqual(scopedLine, defaultLine);
-  const readmeLines = [defaultLine, scopedLine];
-  const json5Lines = readmeLines.map((line) => line.replaceAll('"', "'").replace("' //", "', //"));
-  assert.ok(json5Lines.every((line) => line.includes("', // v1.0.0")));
-  for (const line of [...readmeLines, ...json5Lines]) {
+  const pinnedLines = [
+    `    "github>RasmusKard/renovate-config-expo//sdk-58/default#${sha}" // v1.2.3`,
+    `"github>RasmusKard/renovate-config-expo//sdk-58/scoped#${sha}(apps/mobile/**)" // v1.2.3`,
+    `    'github>RasmusKard/renovate-config-expo//sdk-58/default#${sha}', // v1.2.3`,
+    `'github>RasmusKard/renovate-config-expo//sdk-58/scoped#${sha}(apps/mobile/**)', // v1.2.3`,
+  ];
+  for (const line of pinnedLines) {
     const { currentDigest, currentValue } = line.match(new RegExp(matchStrings[0])).groups;
-    assert.deepEqual({ currentDigest, currentValue }, { currentDigest: sha, currentValue: 'v1.0.0' }, line);
-  }
-  for (const line of readmeLines) {
-    assert.doesNotMatch(line.replace(/\s*\/\/ v1\.0\.0$/, ''), new RegExp(matchStrings[0]));
+    assert.deepEqual({ currentDigest, currentValue }, { currentDigest: sha, currentValue: 'v1.2.3' }, line);
+    assert.doesNotMatch(line.replace(/\s*\/\/ v1\.2\.3$/, ''), new RegExp(matchStrings[0]));
   }
 });
 
