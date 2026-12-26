@@ -168,6 +168,16 @@
       "rangeStrategy": "bump",
       "minimumReleaseAge": null,
       "groupName": "Expo SDK 49"
+    },
+    {
+      "matchManagers": [
+        "renovate-config"
+      ],
+      "matchPackageNames": [
+        "RasmusKard/renovate-config-expo"
+      ],
+      "matchCurrentValue": "/^[0-9a-f]{40}$/",
+      "enabled": false
     }
   ],
   "customManagers": [

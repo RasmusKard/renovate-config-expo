@@ -9,6 +9,7 @@ const files = presetFiles(54, {
   nativeModulesEndpointPackages: ['@expo/vector-icons', 'expo-camera'],
 });
 const preset = JSON.parse(files['default.json']);
+const expoRules = preset.packageRules.filter((rule) => rule.overrideDatasource);
 
 test('presetFiles reads versions from the Expo API for that SDK', () => {
   const { 'expo-sdk-54-native-modules': nativeModules, 'expo-sdk-54-versions': versions } =
@@ -20,7 +21,7 @@ test('presetFiles reads versions from the Expo API for that SDK', () => {
 
 test('presetFiles routes each package through exactly one rule in one group', () => {
   const datasourceByName = {};
-  for (const rule of preset.packageRules) {
+  for (const rule of expoRules) {
     assert.equal(rule.groupName, 'Expo SDK 54');
     const datasource = preset.customDatasources[rule.overrideDatasource.replace(/^custom\./, '')];
     assert.deepEqual(rule.registryUrls, [datasource.defaultRegistryUrlTemplate]);
@@ -39,27 +40,41 @@ test('presetFiles routes each package through exactly one rule in one group', ()
 });
 
 test('each rule still matches after Renovate switches the package to its Expo datasource', () => {
-  for (const rule of preset.packageRules) {
+  for (const rule of expoRules) {
     assert.deepEqual(rule.matchDatasources, ['npm', rule.overrideDatasource]);
   }
 });
 
 test('each rule proposes the Expo version inside the current range and without a release date', () => {
-  for (const rule of preset.packageRules) {
+  for (const rule of expoRules) {
     assert.equal(rule.rangeStrategy, 'bump');
     assert.equal(rule.minimumReleaseAge, null);
   }
 });
 
-test('the scoped preset limits the same rules to the files in its argument', () => {
+test('the scoped preset limits the Expo rules to the files in its argument', () => {
   assert.deepEqual(Object.keys(files).sort(), ['default.json', 'scoped.json']);
   const scoped = JSON.parse(files['scoped.json']);
   assert.deepEqual(scoped.customDatasources, preset.customDatasources);
   assert.deepEqual(scoped.customManagers, preset.customManagers);
   assert.deepEqual(
     scoped.packageRules,
-    preset.packageRules.map((rule) => ({ ...rule, matchFileNames: ['{{args}}'] })),
+    preset.packageRules.map((rule) =>
+      expoRules.includes(rule) ? { ...rule, matchFileNames: ['{{args}}'] } : rule,
+    ),
   );
+});
+
+test("Renovate's built-in preset manager leaves SHA pins of this preset to the pin manager", () => {
+  const builtinManagerRules = preset.packageRules.filter((rule) => rule.matchManagers);
+  assert.deepEqual(builtinManagerRules, [
+    {
+      matchManagers: ['renovate-config'],
+      matchPackageNames: ['RasmusKard/renovate-config-expo'],
+      matchCurrentValue: '/^[0-9a-f]{40}$/',
+      enabled: false,
+    },
+  ]);
 });
 
 test('the pin manager reads Renovate config files only', () => {
