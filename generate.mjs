@@ -56,6 +56,13 @@ const presetPinManager = {
   datasourceTemplate: 'github-tags',
 };
 
+const builtinPresetManagerRule = {
+  matchManagers: ['renovate-config'],
+  matchPackageNames: [presetPinManager.depNameTemplate],
+  matchCurrentValue: '/^[0-9a-f]{40}$/',
+  enabled: false,
+};
+
 const releasesTransform = (statements, expoRange) =>
   `( ${[...statements, `$r := ${expoRange};`].join(' ')} $r ? {"releases": [` +
   `{"version": $replace('{{currentValue}}', /^[~^v]+/, '')}, ` +
@@ -102,7 +109,7 @@ export function presetFiles(sdkMajor, { sdkVersion, versionsEndpointPackages, na
         $schema: 'https://docs.renovatebot.com/renovate-schema.json',
         description,
         customDatasources,
-        packageRules,
+        packageRules: [...packageRules, builtinPresetManagerRule],
         customManagers: [presetPinManager],
       },
       null,
